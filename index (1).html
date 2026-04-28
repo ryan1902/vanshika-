@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 Reasons I Love Vanshika 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #fce4f0 30%, #f0e4ff 60%, #e4f0ff 100%);
+      background-attachment: fixed;
+      padding: 28px 16px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .fh {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0.15;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);  opacity: 0.15; }
+      100% { transform: translateY(-20vh) rotate(30deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.8s ease both;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #f9a8d4, #c084fc);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #be185d;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .header h1 span { font-style: italic; color: #9333ea; }
+
+    .header p { font-size: 14px; color: #9b5e7a; font-weight: 500; }
+
+    .live-date {
+      font-size: 12px;
+      color: #c084fc;
+      font-weight: 600;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px; height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    .progress-wrap {
+      background: rgba(255,255,255,0.55);
+      border-radius: 20px;
+      height: 8px;
+      margin: 14px auto 0;
+      max-width: 300px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #f9a8d4, #c084fc, #818cf8);
+      transition: width 0.7s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: #9b5e7a;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* ── DAY GRID ── */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .day-dot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid #f9a8d4;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #c084fc;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .day-dot:hover:not(.future) { transform: scale(1.12); background: #fce4f0; }
+
+    .day-dot.active {
+      background: linear-gradient(135deg, #f9a8d4, #c084fc);
+      color: white;
+      border-color: transparent;
+      transform: scale(1.16);
+      box-shadow: 0 4px 14px rgba(192,132,252,0.45);
+    }
+
+    .day-dot.today-dot:not(.active) { border-color: #be185d; border-width: 2px; }
+
+    .day-dot.unlocked { background: #fef3f7; }
+
+    .day-dot.future {
+      opacity: 0.32;
+      cursor: not-allowed;
+      background: #f3f4f6;
+      border-color: #e5e7eb;
+      color: #9ca3af;
+    }
+
+    .dot-num  { line-height: 1; }
+    .dot-date { font-size: 7px; font-weight: 500; opacity: 0.75; line-height: 1; }
+
+    /* ── NAV ── */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      background: white;
+      border: 1.5px solid #f9a8d4;
+      color: #be185d;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 22px;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) { background: #fce4f0; transform: scale(1.04); }
+    .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+    .day-counter {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: #9333ea;
+      font-weight: 600;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: white;
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 10px 36px rgba(190,24,93,0.1);
+      animation: cardIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to   { opacity: 1; transform: scale(1)   translateY(0); }
+    }
+
+    .card-bg-decor {
+      position: absolute;
+      top: -32px; right: -32px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fce4f0, #e9d5ff);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f9a8d4, #c084fc);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 15px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .card-reason {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #be185d;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .card-message {
+      font-size: 14px;
+      color: #9b5e7a;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px dashed #f9a8d4;
+      margin: 16px 0;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title.pink   { color: #c084fc; }
+    .section-title.purple { color: #9333ea; }
+
+    .gift-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #fef3f7, #f5f0ff);
+      border-radius: 16px;
+      margin-bottom: 9px;
+      border: 1px solid #fce4f0;
+    }
+
+    .gift-icon { font-size: 22px; min-width: 28px; text-align: center; }
+
+    .gift-text h4 { font-size: 13px; font-weight: 600; color: #be185d; margin-bottom: 3px; }
+    .gift-text p  { font-size: 12px; color: #9b5e7a; line-height: 1.55; }
+
+    .extras-wrap { margin-top: 14px; }
+
+    .extra-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #e9d5ff, #fce4f0);
+      color: #9333ea;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin: 3px;
+      border: 1px solid #e9d5ff;
+    }
+
+    /* ── LOVE METER ── */
+    .love-meter {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #fef3f7, #f5f0ff);
+      border-radius: 18px;
+      border: 1px solid #fce4f0;
+    }
+
+    .meter-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #c084fc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .meter-bar {
+      height: 10px;
+      background: #fce4f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #f9a8d4, #c084fc, #818cf8);
+      transition: width 0.8s ease;
+    }
+
+    .hearts-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #f472b6;
+    }
+
+    /* ── LOCK / PRE-START ── */
+    .centered-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: #9b5e7a;
+    }
+
+    .centered-msg .big-icon { font-size: 44px; margin-bottom: 12px; display: block; }
+
+    .centered-msg h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #be185d;
+      margin-bottom: 10px;
+    }
+
+    .centered-msg p { font-size: 13px; line-height: 1.75; }
+
+    .countdown-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #f9a8d4, #c084fc);
+      color: white;
+      padding: 7px 22px;
+      border-radius: 22px;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 12px 0 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .countdown-sub { font-size: 11px; color: #c084fc; font-weight: 600; margin-top: 2px; }
+
+    .big-countdown {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: #9333ea;
+      font-weight: 600;
+      margin: 14px 0 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-tag">💕 May 1 – May 14, 2026</div>
+    <h1>14 Reasons I Love<br><span>Vanshika</span></h1>
+    <p>One reason for every beautiful day of May 💫</p>
+    <div class="live-date">
+      <span class="live-dot"></span>
+      <span id="liveDateDisplay">Loading…</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="progressLabel"></div>
+  </div>
+
+  <!-- DAY GRID -->
+  <div class="day-grid" id="dayGrid"></div>
+
+  <!-- NAV -->
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn" onclick="changeDay(-1)">← Prev</button>
+    <div class="day-counter" id="dayCounter">Day 1</div>
+    <button class="nav-btn" id="nextBtn" onclick="changeDay(1)">Next →</button>
+  </div>
+
+  <!-- CARD -->
+  <div class="card" id="mainCard"></div>
+
+</div>
+
+<script>
+  /* ═══════════════════════════════════════════
+     DATA — edit reasons, messages, gifts, extras
+     for each day (index 0 = May 1, index 13 = May 14)
+  ═══════════════════════════════════════════ */
+  const DAYS = [
+    {
+      reason: "Your smile lights up every room",
+      message: "The moment you smile, everything around you becomes brighter. It's like the sun decided to take a day off and let you handle things instead. I could spend forever just watching you smile.",
+      gifts: [
+        { icon: "🌸", name: "A handwritten note", desc: "A heartfelt letter telling you what your smile means to me — folded into a tiny origami heart." },
+        { icon: "📸", name: "A photo frame", desc: "Your most radiant photo in a little frame — so I can see that smile whenever I want." }
+      ],
+      extras: ["Good morning text every day", "Coffee/chai your way ☕", "A playlist made just for you"]
+    },
+    {
+      reason: "The way you care so deeply",
+      message: "You have this extraordinary gift — you genuinely care. About people, about feelings, about the little things most people overlook. Your heart is one of the biggest I've ever known.",
+      gifts: [
+        { icon: "🕯️", name: "Scented candle", desc: "A soft floral candle to set the mood on cozy evenings — because you deserve all things warm and beautiful." },
+        { icon: "🍫", name: "Your favourite chocolate", desc: "A little box of whatever chocolate makes your eyes light up — chosen with love." }
+      ],
+      extras: ["A long walk together 🌿", "I'll listen to anything you want to say", "Warm hug on demand"]
+    },
+    {
+      reason: "You make everything feel safe",
+      message: "There's a kind of peace that only you bring. When I'm with you, the world feels less scary, less loud. You are my safe place — and that is the most precious thing.",
+      gifts: [
+        { icon: "🧸", name: "A cozy plushie", desc: "Something soft and cuddly to keep you company — it has my hugs stored inside it." },
+        { icon: "💌", name: "A love letter", desc: "Three pages of everything I've never found the right moment to say." }
+      ],
+      extras: ["Movie night, your pick 🎬", "Blanket and snacks", "No phones — just us"]
+    },
+    {
+      reason: "Your laugh is pure magic",
+      message: "I'm not being dramatic — your laugh genuinely changes the energy of any space you're in. It's infectious, it's real, it's you. I want to spend my life making you laugh.",
+      gifts: [
+        { icon: "🎀", name: "A little surprise box", desc: "Filled with tiny things that made me think of you — notes, stickers, and one very corny joke." },
+        { icon: "🍭", name: "Candy bouquet", desc: "Your favourite sweets arranged like flowers — because sweet things deserve sweet wrapping." }
+      ],
+      extras: ["A funny video compilation 📱", "Tell you jokes all day", "Tickle attack warning 😂"]
+    },
+    {
+      reason: "Your strength inspires me every day",
+      message: "You carry so much, and you do it with such grace. You don't always see how strong you are — but I do. Watching you handle life with courage is one of my greatest privileges.",
+      gifts: [
+        { icon: "🌻", name: "Sunflowers", desc: "Because sunflowers face the light no matter what — just like you." },
+        { icon: "📓", name: "A journal", desc: "Beautiful enough to hold all your thoughts, dreams, and plans." }
+      ],
+      extras: ["Cheer you on for every goal 🏆", "Be your biggest supporter", "Celebrate even the small wins"]
+    },
+    {
+      reason: "How you're genuinely you — always",
+      message: "You don't pretend. You don't perform. You are exactly who you are, unfiltered and unafraid — and that authenticity is one of the most beautiful things about you.",
+      gifts: [
+        { icon: "✨", name: "A glitter jar", desc: "Shake it when things feel hard — a reminder that beautiful things settle back into place." },
+        { icon: "💐", name: "Mixed wildflowers", desc: "Not a perfect bouquet — a wild, real one, just like you." }
+      ],
+      extras: ["Silly selfie photoshoot 🤳", "Recreate a favourite memory", "Dance in the kitchen to your song"]
+    },
+    {
+      reason: "The way you see beauty in small things",
+      message: "Sunsets, little flowers, a good song lyric, a quiet morning. You notice things others rush past. That gentle attention to life is something rare and extraordinary.",
+      gifts: [
+        { icon: "🌅", name: "Sunrise/sunset date", desc: "We watch one together — your hand in mine, no distractions." },
+        { icon: "🎶", name: "A playlist from the heart", desc: "Every song picked because it reminded me of a moment we shared." }
+      ],
+      extras: ["Cloud-watching afternoon ☁️", "Find 3 beautiful things today together", "Star gazing if the night allows"]
+    },
+    {
+      reason: "Your kindness to everyone around you",
+      message: "You treat people gently. The barista, the stranger, the friend going through hard times. You lead with kindness as a default — and the world is so much better for it.",
+      gifts: [
+        { icon: "🫶", name: "Homemade coupon book", desc: "10 redeemable acts of love — hugs, favours, surprises. All handmade, all from me." },
+        { icon: "🍵", name: "Tea & cozy evening", desc: "Your favourite tea, your favourite spot, and good conversation." }
+      ],
+      extras: ["Do something kind together for someone else 💛", "Cook your favourite meal", "Dessert absolutely included"]
+    },
+    {
+      reason: "You challenge me to be better",
+      message: "You push me — gently, lovingly — to grow. You believe in a version of me that I'm still learning to believe in myself. That faith is something I will never take for granted.",
+      gifts: [
+        { icon: "📚", name: "A book you'll love", desc: "One I think will speak to your soul — with a little note on the first page from me." },
+        { icon: "🎯", name: "A shared goal list", desc: "Things we'll do together — adventures, habits, dreams. Written down so they become real." }
+      ],
+      extras: ["Plan a future date 🗺️", "Vision board evening", "One dream we both write down"]
+    },
+    {
+      reason: "How you make ordinary days feel special",
+      message: "It's not grand gestures. It's the Tuesday afternoon that somehow becomes a favourite memory because you were in it. You have this gift of making the ordinary feel like it matters.",
+      gifts: [
+        { icon: "🧁", name: "Cupcakes with notes", desc: "Each cupcake has a tiny rolled-up note inside about why I love you." },
+        { icon: "🎁", name: "A mystery surprise", desc: "Something I've been keeping secret. You'll have to open it to find out." }
+      ],
+      extras: ["Breakfast in bed attempt 🍳", "Turn a boring errand into an adventure", "Leave tiny love notes around"]
+    },
+    {
+      reason: "The way you love with your whole heart",
+      message: "You don't do things halfway. When you love, you love fully — completely. That kind of love is rare. And receiving it is one of the greatest honours of my life.",
+      gifts: [
+        { icon: "💍", name: "A sentimental bracelet", desc: "Something small to wear and remember: you are loved completely, always." },
+        { icon: "🌹", name: "Red roses", desc: "Classic, because some things are classic for a reason — just like us." }
+      ],
+      extras: ["Rewatch your favourite movie together 🎥", "Say I love you in 10 different ways today", "Slow dance in the living room"]
+    },
+    {
+      reason: "Your mind is endlessly fascinating",
+      message: "Conversations with you go places I never expect. You think deeply, you question things, you see from angles I'd never consider. Talking with you is one of my favourite things in the world.",
+      gifts: [
+        { icon: "🧩", name: "A puzzle we build together", desc: "Because the best things take time and patience — and so do the best relationships." },
+        { icon: "☕", name: "Café date", desc: "Long coffee date, just us talking about everything and nothing." }
+      ],
+      extras: ["Debate our favourite topics 💬", "No time limit conversation", "New restaurant to explore together"]
+    },
+    {
+      reason: "How you make me feel seen",
+      message: "You notice me. Not just what I do — but who I am. The small things I hide, the things I haven't said. You see me fully, and you stay. That is everything.",
+      gifts: [
+        { icon: "🖼️", name: "A scrapbook page", desc: "Photos and memories from our time together — because I see you too, and I want to remember every moment." },
+        { icon: "🎊", name: "A tiny celebration just for us", desc: "Decorations, your favourite food, fairy lights — celebrating that we found each other." }
+      ],
+      extras: ["Write letters to each other 💌", "Share 3 things we love about each other", "Make a new memory tonight"]
+    },
+    {
+      reason: "Simply because you are Vanshika",
+      message: "Not because of anything you do. Not because of any reason I can fully explain. Because you — exactly as you are, on your best days and your hard days — are someone I choose, every single day. Happy last day, my love. 💕",
+      gifts: [
+        { icon: "💎", name: "Something truly special", desc: "A gift chosen with all my heart — wrapped with care, given with love. The best I can offer." },
+        { icon: "🌟", name: "A night to remember", desc: "Whatever you want to do tonight — it's all yours. Your wish, my command." },
+        { icon: "💌", name: "14-page love letter", desc: "One page for every day — everything I've felt through this journey, written just for you." }
+      ],
+      extras: ["Tell everyone how lucky I am 🥰", "Whatever you want today", "I love you, Vanshika — always"]
+    }
+  ];
+
+  const DATES = ["May 1","May 2","May 3","May 4","May 5","May 6","May 7",
+                  "May 8","May 9","May 10","May 11","May 12","May 13","May 14"];
+
+  /* ─── Real-time helpers ─── */
+  function now() { return new Date(); }
+
+  // Returns index of the last unlocked day (0–13), or -1 if before May 1, or 13 if after May 14
+  function getUnlockedIndex() {
+    const d = now();
+    const y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+    if (y < 2026 || (y === 2026 && m < 4)) return -1;           // Before May 2026
+    if (y > 2026 || (y === 2026 && m > 4)) return 13;            // After May 2026
+    return Math.min(day - 1, 13);                                 // May 1=0 … May 14=13
+  }
+
+  function getTimeUntilMidnight() {
+    const d = now();
+    const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0);
+    const diff = midnight - d;
+    const h = Math.floor(diff / 3600000);
+    const min = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  function getCountdownToStart() {
+    const start = new Date(2026, 4, 1, 0, 0, 0);
+    const diff = start - now();
+    if (diff <= 0) return null;
+    const days = Math.floor(diff / 86400000);
+    const h    = Math.floor((diff % 86400000) / 3600000);
+    const min  = Math.floor((diff % 3600000)  / 60000);
+    const s    = Math.floor((diff % 60000)    / 1000);
+    return { days, h, min, s };
+  }
+
+  /* ─── State ─── */
+  let currentDay = 0;
+  let tickInterval = null;
+
+  /* ─── Floating hearts ─── */
+  (function spawnHearts() {
+    const c = document.getElementById('floatingHearts');
+    ['♥','♡','✿','❀'].forEach((ch, i) => {
+      for (let j = 0; j < 3; j++) {
+        const el = document.createElement('div');
+        el.className = 'fh';
+        el.textContent = ch;
+        el.style.cssText = `left:${Math.random()*100}%;font-size:${12+Math.random()*14}px;` +
+          `animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*12}s;color:#f472b6;`;
+        c.appendChild(el);
+      }
+    });
+  })();
+
+  /* ─── Live date display ─── */
+  function refreshLiveDate() {
+    const el = document.getElementById('liveDateDisplay');
+    if (el) el.textContent = now().toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  }
+  refreshLiveDate();
+  setInterval(refreshLiveDate, 60000);
+
+  /* ─── Day grid ─── */
+  function renderGrid() {
+    const grid = document.getElementById('dayGrid');
+    grid.innerHTML = '';
+    const unlocked = getUnlockedIndex();
+    const d = now();
+    const todayIdx = (d.getFullYear() === 2026 && d.getMonth() === 4) ? d.getDate() - 1 : -1;
+
+    for (let i = 0; i < 14; i++) {
+      const dot = document.createElement('div');
+      const isUnlocked = i <= unlocked;
+      const classes = ['day-dot',
+        isUnlocked ? 'unlocked' : 'future',
+        i === currentDay ? 'active' : '',
+        (i === todayIdx && i !== currentDay) ? 'today-dot' : ''
+      ].filter(Boolean).join(' ');
+      dot.className = classes;
+      dot.innerHTML = `<span class="dot-num">${i+1}</span><span class="dot-date">${DATES[i].replace('May ','M')}</span>`;
+      if (isUnlocked) {
+        dot.addEventListener('click', (idx => () => { currentDay = idx; renderCard(); renderGrid(); updateNav(); })(i));
+      }
+      grid.appendChild(dot);
+    }
+  }
+
+  /* ─── Nav ─── */
+  function updateNav() {
+    document.getElementById('prevBtn').disabled = currentDay === 0;
+    document.getElementById('nextBtn').disabled = currentDay === 13;
+    document.getElementById('dayCounter').textContent = 'Day ' + (currentDay + 1);
+  }
+
+  function changeDay(dir) {
+    currentDay = Math.max(0, Math.min(13, currentDay + dir));
+    renderCard(); renderGrid(); updateNav();
+  }
+
+  /* ─── Main card ─── */
+  function renderCard() {
+    if (tickInterval) { clearInterval(tickInterval); tickInterval = null; }
+
+    const unlocked = getUnlockedIndex();
+    const card = document.getElementById('mainCard');
+    const bar  = document.getElementById('progressBar');
+    const lbl  = document.getElementById('progressLabel');
+
+    // Animate card
+    card.style.animation = 'none';
+    card.offsetHeight;
+    card.style.animation = 'cardIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both';
+
+    /* ── BEFORE MAY 1 ── */
+    if (unlocked < 0) {
+      bar.style.width = '0%';
+      lbl.textContent = 'Starting May 1, 2026';
+      card.innerHTML = `
+        <div class="centered-msg">
+          <span class="big-icon">💕</span>
+          <h3>Something beautiful is coming…</h3>
+          <p>A 14-day journey of love begins on <strong>May 1, 2026</strong>.<br>
+          Come back then, Vanshika 🌸</p>
+          <div class="big-countdown" id="preTimer"></div>
+          <div class="countdown-sub">days · hours · minutes · seconds</div>
+        </div>`;
+      function tickPre() {
+        const u = getCountdownToStart();
+        const el = document.getElementById('preTimer');
+        if (el && u) el.textContent = `${u.days}d ${String(u.h).padStart(2,'0')}h ${String(u.min).padStart(2,'0')}m ${String(u.s).padStart(2,'0')}s`;
+      }
+      tickPre();
+      tickInterval = setInterval(tickPre, 1000);
+      return;
+    }
+
+    /* ── FUTURE LOCKED DAY ── */
+    if (currentDay > unlocked) {
+      bar.style.width  = ((unlocked + 1) / 14 * 100) + '%';
+      lbl.textContent  = 'Day ' + (unlocked + 1) + ' of 14 unlocked';
+      card.innerHTML = `
+        <div class="centered-msg">
+          <span class="big-icon">🔒</span>
+          <h3>${DATES[currentDay]}</h3>
+          <p>This day hasn't arrived yet.<br>
+          No peeking — the best things are worth the wait! 💕</p>
+          <div class="countdown-pill" id="lockTimer">${getTimeUntilMidnight()}</div>
+          <div class="countdown-sub">until the next day unlocks</div>
+        </div>`;
+      tickInterval = setInterval(() => {
+        const el = document.getElementById('lockTimer');
+        if (el) el.textContent = getTimeUntilMidnight();
+        // Re-render if a new day has just unlocked
+        if (getUnlockedIndex() > unlocked) { renderCard(); renderGrid(); updateNav(); }
+      }, 1000);
+      return;
+    }
+
+    /* ── UNLOCKED DAY ── */
+    const d = DAYS[currentDay];
+    bar.style.width = ((currentDay + 1) / 14 * 100) + '%';
+    lbl.textContent = 'Day ' + (currentDay + 1) + ' of 14';
+
+    const giftsHTML = d.gifts.map(g => `
+      <div class="gift-item">
+        <div class="gift-icon">${g.icon}</div>
+        <div class="gift-text"><h4>${g.name}</h4><p>${g.desc}</p></div>
+      </div>`).join('');
+
+    const extrasHTML = d.extras.map(e => `<span class="extra-pill">${e}</span>`).join('');
+
+    const pct = Math.round((currentDay + 1) / 14 * 100);
+    const hearts = '♥'.repeat(currentDay + 1) + '♡'.repeat(13 - currentDay);
+
+    card.innerHTML = `
+      <div class="card-bg-decor"></div>
+      <div class="card-badge">♥ Day ${currentDay + 1} — ${DATES[currentDay]}</div>
+      <div class="card-reason">${d.reason}</div>
+      <div class="card-message">${d.message}</div>
+      <hr class="divider">
+      <div class="section-title pink">🎁 Gifts for you</div>
+      ${giftsHTML}
+      <div class="extras-wrap">
+        <div class="section-title purple">✨ Extra love today</div>
+        ${extrasHTML}
+      </div>
+      <div class="love-meter">
+        <div class="meter-label"><span>Love level</span><span>${pct}%</span></div>
+        <div class="meter-bar"><div class="meter-fill" style="width:${pct}%"></div></div>
+        <div class="hearts-row">${hearts}</div>
+      </div>`;
+  }
+
+  /* ─── Init ─── */
+  const initUnlocked = getUnlockedIndex();
+  currentDay = Math.max(0, Math.min(initUnlocked < 0 ? 0 : initUnlocked, 13));
+
+  renderGrid();
+  renderCard();
+  updateNav();
+</script>
+</body>
+</html>
